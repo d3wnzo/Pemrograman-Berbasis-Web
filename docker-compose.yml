@@ -3,7 +3,7 @@ services:
     build: .
     container_name: velkasa_web
     restart: unless-stopped
-    command: >
+    command: |
       sh -c "cat << 'EOF' > /var/www/html/.env
       CI_ENVIRONMENT = development
       app.baseURL = 'http://pbw.mrsr.my.id/'
