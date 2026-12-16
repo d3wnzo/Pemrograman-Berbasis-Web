@@ -3,6 +3,14 @@ services:
     build: .
     container_name: velkasa_web
     restart: unless-stopped
+    environment:
+      app.baseURL: "http://pbw.mrsr.my.id/"
+      database.default.hostname: db
+      database.default.database: velkasa_db
+      database.default.username: velkasa_user
+      database.default.password: velkasa_password
+      database.default.DBDriver: MySQLi
+      database.default.port: 3306
     depends_on:
       db:
         condition: service_healthy
