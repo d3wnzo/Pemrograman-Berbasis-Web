@@ -1,0 +1,19 @@
+# Dependency Composer (install ulang dengan: composer install)
+/vendor/
+
+# File runtime CodeIgniter 4 (logs, session, debugbar, cache)
+/writable/cache/*
+!/writable/cache/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+
+# Cache pengujian PHPUnit & OS junk
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
