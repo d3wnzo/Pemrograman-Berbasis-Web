@@ -3,13 +3,12 @@ services:
     build: .
     container_name: velkasa_web
     restart: unless-stopped
-    ports:
-      - "8081:80"
     depends_on:
       db:
         condition: service_healthy
     networks:
       - velkasa_net
+      - npm_net
 
   db:
     image: mysql:8.0
@@ -35,3 +34,6 @@ volumes:
 
 networks:
   velkasa_net:
+  npm_net:
+    external: true
+    name: NAMA_NETWORK_NPM
