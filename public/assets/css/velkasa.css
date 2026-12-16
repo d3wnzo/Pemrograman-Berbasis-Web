@@ -1,0 +1,1373 @@
+/* Metode CSS Custom Properties (:root & [data-bs-theme="light"]), Flexbox, CSS Grid, Tipografi Lentur clamp(), dan Media Queries dari materi Praktikum P9 (Slide 42-63 Responsive Web Design) serta Praktikum P10 (Bootstrap 5 Theme Override), berfungsi mengatur token warna tema gelap dan tema terang putih-hijau, sudut tombol tegas (--ko-radius-btn: 10px), navigasi adaptif, dan tampilan responsif mobile tanpa potongan layar. */
+
+:root {
+    --ko-bg-base: #0b0c0e;
+    --ko-bg-elevated: #141519;
+    --ko-bg-card: #16181d;
+    --ko-bg-card-soft: rgba(255, 255, 255, 0.03);
+    --ko-text-primary: #f8fafc;
+    --ko-text-secondary: #94a3b8;
+    --ko-text-muted: #64748b;
+    --ko-border-subtle: rgba(255, 255, 255, 0.09);
+    --ko-border-silver: rgba(226, 232, 240, 0.28);
+    --ko-border-cyan: rgba(56, 189, 248, 0.45);
+    --ko-border-coral: rgba(251, 113, 133, 0.38);
+    --ko-border-amber: rgba(245, 158, 11, 0.45);
+    --ko-cyan: #38bdf8;
+    --ko-emerald: #34d399;
+    --ko-coral: #fb7185;
+    --ko-coral-text: #fb7185;
+    --ko-amber: #f59e0b;
+    --ko-indigo: #818cf8;
+    --ko-chart-in: #38bdf8;
+    --ko-chart-out: #fb7185;
+    --ko-radius-card: 20px;
+    --ko-radius-btn: 10px;
+    --ko-radius-pill: 999px;
+}
+
+/* ---------- Tema Terang: Putih & Hijau Terang ---------- */
+:root[data-bs-theme="light"] {
+    --ko-bg-base: #f4fbf7;
+    --ko-bg-elevated: #ffffff;
+    --ko-bg-card: #ffffff;
+    --ko-bg-card-soft: #ecfdf5;
+    --ko-text-primary: #0f172a;
+    --ko-text-secondary: #475569;
+    --ko-text-muted: #475569;
+    --ko-border-subtle: rgba(16, 185, 129, 0.22);
+    --ko-border-silver: rgba(15, 23, 42, 0.16);
+    --ko-border-cyan: rgba(16, 185, 129, 0.45);
+    --ko-border-coral: rgba(225, 29, 72, 0.28);
+    --ko-border-amber: rgba(217, 119, 6, 0.35);
+    --ko-cyan: #10b981;
+    --ko-emerald: #047857;
+    --ko-coral: #e11d48;
+    --ko-coral-text: #be123c;
+    --ko-amber: #b45309;
+    --ko-indigo: #4338ca;
+    --ko-chart-in: #10b981;
+    --ko-chart-out: #e11d48;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Metode aksesibilitas CSS (pointer affordance, :focus-visible outline, visually-hidden .ko-skip-link, sentuh >= 44px .ko-tap-target, serta sudut tombol tegas 10px/8px) dari materi Praktikum P9 (RWD Touch & Accessibility) dan Praktikum P10 (Bootstrap Button Override), berfungsi memastikan elemen interaktif mudah ditekan di ponsel maupun dinavigasi lewat keyboard. */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="tab"]:not(:disabled) {
+    cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ko-cyan);
+    outline-offset: 2px;
+}
+
+.ko-skip-link {
+    position: fixed;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 1080;
+    background: #f8fafc;
+    color: #0b0c0e;
+    font-weight: 700;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.ko-skip-link:focus {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+}
+
+.ko-tap-target {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.btn {
+    border-radius: var(--ko-radius-btn);
+}
+
+.btn-sm {
+    border-radius: 8px;
+}
+
+.ko-text-muted-aa {
+    color: var(--ko-text-secondary);
+}
+
+.ko-text-coral {
+    color: var(--ko-coral-text);
+}
+
+.ko-legend-dot-in {
+    background: var(--ko-chart-in);
+}
+
+.ko-legend-dot-out {
+    background: var(--ko-chart-out);
+}
+
+.ko-surface-box {
+    background: #101216;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ko-chip-neutral {
+    background: #17191f;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ko-btn-theme {
+    background: #17191f;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--ko-radius-btn);
+    padding: 0.48rem 0.9rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    min-height: 44px;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ko-btn-theme:hover {
+    background: #222630;
+    border-color: var(--ko-cyan);
+    color: #ffffff;
+}
+
+html,
+body {
+    min-height: 100%;
+    background-color: var(--ko-bg-base);
+    color: var(--ko-text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.ko-body {
+    background-image:
+        radial-gradient(circle at 50% -15%, rgba(56, 189, 248, 0.08), transparent 48%),
+        radial-gradient(circle at 12% 20%, rgba(148, 163, 184, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(251, 113, 133, 0.05), transparent 40%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Metode Flexbox CSS (display: inline-flex, align-items, gap) pada header navbar, pill navigasi, tombol Catat, dan aksi tamu dari materi Praktikum P9 (Flexbox Layout) serta Praktikum P10 (Navbar Component), berfungsi menata kesejajaran menu horizontal di desktop sebelum berubah menjadi grid di layar sempit. */
+.ko-navbar {
+    padding-top: 1.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ko-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ko-text-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+.ko-brand:hover {
+    color: #ffffff;
+}
+
+.ko-brand-logo {
+    width: 34px;
+    height: 26px;
+}
+
+.ko-pill-nav {
+    background: #17191f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 0.3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.ko-pill-nav .nav-link {
+    color: var(--ko-text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.48rem 1.15rem;
+    border-radius: var(--ko-radius-btn);
+    transition: all 0.2s ease;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.ko-pill-nav .nav-link:hover {
+    color: var(--ko-text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ko-pill-nav .nav-link.active {
+    background: #f1f5f9;
+    color: #0b0c0e;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(248, 250, 252, 0.16);
+}
+
+.ko-btn-catat {
+    background: linear-gradient(180deg, #252830 0%, #1a1c22 100%);
+    color: var(--ko-text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--ko-radius-btn);
+    padding: 0.5rem 1.05rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    min-height: 42px;
+}
+
+.ko-btn-catat:hover {
+    color: #ffffff;
+    border-color: var(--ko-border-cyan);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+}
+
+.ko-avatar-pill {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2b303c, #191b22);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--ko-text-primary);
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ko-btn-guest-login {
+    background: #f8fafc;
+    color: #0b0c0e;
+    border: 1px solid #f8fafc;
+    border-radius: var(--ko-radius-btn);
+    padding: 0.55rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    text-decoration: none;
+    min-height: 44px;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.ko-btn-guest-login:hover {
+    background: #e2e8f0;
+    color: #0b0c0e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(248, 250, 252, 0.18);
+}
+
+.ko-btn-guest-login:active {
+    transform: translateY(0);
+    background: #cbd5e1;
+}
+
+.ko-btn-guest-login-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.82rem;
+}
+
+/* Metode Flexbox layout kolom dengan tipografi lentur CSS clamp() (ko-kpi-value, ko-hero-balance) dan border glow token dari materi Praktikum P9 (Fluid Typography & Cards) serta Praktikum P10 (Bootstrap Card), berfungsi menjaga angka saldo dan kartu KPI tampil proporsional di berbagai resolusi layar. */
+.ko-card {
+    background: linear-gradient(180deg, #17191f 0%, #131418 100%);
+    border: 1px solid var(--ko-border-subtle);
+    border-radius: var(--ko-radius-card);
+    padding: 1.35rem;
+    min-width: 0;
+    max-width: 100%;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ko-card > div {
+    min-width: 0;
+}
+
+.ko-card-glow-silver {
+    border-color: var(--ko-border-silver);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.ko-card-glow-cyan {
+    border-color: var(--ko-border-cyan);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.12), 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.ko-card-glow-coral {
+    border-color: var(--ko-border-coral);
+    box-shadow: 0 0 22px rgba(251, 113, 133, 0.1), 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.ko-card-glow-amber {
+    border-color: var(--ko-border-amber);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.11), 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.ko-kpi-label {
+    color: var(--ko-text-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.ko-kpi-value {
+    font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.ko-icon-chip {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.ko-badge-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.ko-badge-delta.up {
+    color: var(--ko-emerald);
+}
+
+.ko-badge-delta.cyan {
+    color: var(--ko-cyan);
+}
+
+.ko-badge-delta.warn {
+    color: var(--ko-coral);
+}
+
+.ko-pill-amber {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 8px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ko-pill-amber:hover {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+}
+
+/* Metode Styling Komponen Visual & Animasi Terkendali (gradien progress bar, hero ledger guest mode, @media (prefers-reduced-motion) & @keyframes, status badge, kontrol input '*wajib diisi', kartu login, serta paginasi) dari materi Praktikum P9 (Fluid UI & Animasi RWD) dan Praktikum P10 (Bootstrap Form, Table, Badge, Pagination), berfungsi membentuk antarmuka konsisten di seluruh modul transaksi, akun, dan portal transparansi. */
+.ko-progress-track {
+    height: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--ko-radius-pill);
+    overflow: hidden;
+}
+
+.ko-progress-fill {
+    height: 100%;
+    border-radius: var(--ko-radius-pill);
+    transition: width 0.45s ease;
+}
+
+.ko-fill-cyan { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+.ko-fill-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.ko-fill-rose { background: linear-gradient(90deg, #e11d48, #fb7185); }
+.ko-fill-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+.ko-fill-indigo { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+
+.ko-color-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.ko-subtab-group {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.2rem;
+    display: inline-flex;
+    gap: 0.2rem;
+}
+
+.ko-subtab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ko-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.42rem 0.85rem;
+    min-height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* ---------- Public Transparency Dashboard (Guest Mode) ---------- */
+.ko-hero-ledger {
+    background: linear-gradient(150deg, #1b2029 0%, #14161c 58%, #111318 100%);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-radius: 24px;
+    padding: 1.6rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    position: relative;
+}
+
+.ko-hero-balance {
+    font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.ko-stat-split-bar {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--ko-radius-pill);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+}
+
+.ko-doughnut-wrap {
+    position: relative;
+    height: 205px;
+    width: 100%;
+    margin: 0 auto 1rem;
+}
+
+.ko-doughnut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ko-reveal {
+        animation: koFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ko-reveal-delay-1 { animation-delay: 0.06s; }
+    .ko-reveal-delay-2 { animation-delay: 0.12s; }
+    .ko-reveal-delay-3 { animation-delay: 0.18s; }
+}
+
+@keyframes koFadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ko-subtab-btn.active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.ko-queue-row {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.ko-queue-row:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.ko-activity-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ko-activity-item > div:first-child {
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.ko-activity-item > div:first-child > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ko-activity-item > div:last-child {
+    white-space: nowrap;
+}
+
+.ko-activity-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* ---------- Status Badges ---------- */
+.ko-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.26rem 0.65rem;
+    border-radius: var(--ko-radius-pill);
+    white-space: nowrap;
+}
+
+.badge-status-cocok {
+    background: rgba(52, 211, 153, 0.14);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.badge-status-selisih {
+    background: rgba(251, 113, 133, 0.14);
+    color: #fda4af;
+    border: 1px solid rgba(251, 113, 133, 0.32);
+}
+
+.badge-status-nota {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+/* ---------- Dark Form Controls & Tables ---------- */
+.ko-control,
+.form-select.ko-control,
+.form-control.ko-control {
+    background-color: #101216;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: var(--ko-text-primary);
+    border-radius: 12px;
+    padding: 0.62rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+.form-select.ko-control {
+    padding-right: 2.4rem;
+}
+
+.form-select.form-select-sm.ko-control {
+    padding-right: 2.2rem;
+}
+
+.ko-control:focus,
+.form-select.ko-control:focus,
+.form-control.ko-control:focus {
+    background-color: #12151b;
+    border-color: var(--ko-cyan);
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.16);
+    color: #ffffff;
+}
+
+.ko-control::placeholder {
+    color: var(--ko-text-muted);
+    text-transform: none;
+}
+
+.ko-req-tag {
+    color: var(--ko-coral);
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-left: 0.3rem;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+}
+
+.ko-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ko-text-primary);
+    --bs-table-border-color: rgba(255, 255, 255, 0.07);
+    margin-bottom: 0;
+}
+
+.ko-table thead th {
+    color: var(--ko-text-secondary);
+    font-size: 0.77rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom-width: 1px;
+    padding: 0.85rem 0.75rem;
+    white-space: nowrap;
+}
+
+.ko-table tbody td {
+    padding: 0.9rem 0.75rem;
+    vertical-align: middle;
+    font-size: 0.89rem;
+}
+
+.ko-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.ko-modal-content {
+    background: #15171d;
+    border: 1px solid var(--ko-border-silver);
+    border-radius: 22px;
+    color: var(--ko-text-primary);
+}
+
+/* ---------- Login Screen (Matching LOGIN.png Mockup) ---------- */
+.ko-login-wrapper {
+    min-height: calc(100vh - 96px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem 2.5rem;
+}
+
+.ko-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(180deg, #1b1d22 0%, #141519 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    padding: 2.25rem 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ko-login-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #272a33, #17191f);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: var(--ko-cyan);
+    font-size: 1.2rem;
+}
+
+.ko-login-input {
+    background-color: #101216;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    font-size: 0.94rem;
+}
+
+.ko-login-input:focus {
+    background-color: #12151b;
+    border-color: var(--ko-border-cyan);
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.15);
+    color: #ffffff;
+}
+
+.ko-btn-signin {
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+    color: #0b0c0e;
+    border: 0;
+    border-radius: 12px;
+    padding: 0.82rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.96rem;
+    width: 100%;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.ko-btn-signin:hover {
+    color: #0b0c0e;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(248, 250, 252, 0.2);
+}
+
+/* ---------- Pagination & Utilities ---------- */
+.ko-pagination .page-link {
+    background: #14161b;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--ko-text-secondary);
+    border-radius: 10px !important;
+    margin: 0 2px;
+    min-width: 38px;
+    text-align: center;
+}
+
+.ko-pagination .page-item.active .page-link {
+    background: #f1f5f9;
+    border-color: #f1f5f9;
+    color: #0b0c0e;
+    font-weight: 700;
+}
+
+.ko-mobile-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ko-mobile-item {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ko-mobile-item:last-child {
+    border-bottom: 0;
+}
+
+[data-bs-theme="light"] .ko-mobile-item {
+    border-bottom-color: #e2e8f0;
+}
+
+.ko-chart-box {
+    position: relative;
+    height: 270px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.ko-chart-box canvas,
+.ko-doughnut-wrap canvas {
+    max-width: 100% !important;
+}
+
+/* Metode Media Query @media (max-width: 991.98px & 575.98px) dikombinasikan CSS Grid (grid-template-columns: repeat(2, minmax(0, 1fr))) dan tipografi clamp() dari materi Praktikum P9 (Media Query, CSS Grid & RWD; catatan adaptasi memakai pola desktop-first max-width melengkapi grid mobile-first Bootstrap), berfungsi menyusun menu pill 2 kolom, merapatkan padding container HP, mencegah overflow grafik Canvas, dan menghilangkan margin negatif row form di layar ponsel. */
+@media (max-width: 991.98px) {
+    .ko-pill-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+        padding: 0.35rem;
+    }
+
+    .ko-pill-nav .nav-link {
+        justify-content: center;
+        text-align: center;
+        padding: 0.55rem 0.65rem;
+        min-height: 44px;
+        width: 100%;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .container-xxl {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+
+    .ko-navbar {
+        padding-top: 0.85rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .ko-brand {
+        font-size: 1.1rem;
+    }
+
+    .ko-navbar .ko-btn-theme,
+    .ko-navbar .ko-btn-catat,
+    .ko-navbar .ko-btn-guest-login-sm,
+    .ko-navbar .navbar-toggler {
+        min-height: 40px;
+        padding: 0.38rem 0.65rem;
+        font-size: 0.8rem;
+    }
+
+    .ko-navbar .ko-btn-theme.ko-tap-target,
+    .ko-navbar .navbar-toggler.ko-tap-target {
+        min-width: 40px;
+    }
+
+    .ko-card {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+
+    .ko-hero-ledger {
+        padding: 1.1rem;
+        border-radius: 18px;
+    }
+
+    .ko-hero-balance {
+        font-size: clamp(1.55rem, 6.8vw, 2.2rem);
+        word-break: break-word;
+    }
+
+    .ko-kpi-value {
+        font-size: clamp(1.22rem, 5vw, 1.55rem);
+    }
+
+    .ko-card .h4 {
+        font-size: clamp(0.98rem, 4.1vw, 1.35rem);
+    }
+
+    .ko-chart-box {
+        height: 220px;
+    }
+
+    .ko-doughnut-wrap {
+        height: 190px;
+    }
+
+    .ko-login-card {
+        padding: 1.5rem 1.15rem;
+        border-radius: 20px;
+    }
+
+    .ko-subtab-btn {
+        padding: 0.4rem 0.65rem;
+        font-size: 0.76rem;
+    }
+
+    #periodeGrafik,
+    #periodeGrafikPublic {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .ko-activity-item {
+        gap: 0.6rem;
+    }
+
+    .ko-activity-item > div:last-child {
+        font-size: 0.9rem;
+    }
+
+    form .row:not(.g-2):not(.g-3) {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    form > .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    form > .row > .col-12 {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .ko-navbar .ko-btn-theme,
+    .ko-navbar .ko-btn-catat,
+    .ko-navbar .ko-btn-guest-login-sm,
+    .ko-navbar .navbar-toggler {
+        padding: 0.34rem 0.52rem;
+        font-size: 0.76rem;
+    }
+
+    .ko-brand {
+        font-size: 1rem;
+    }
+
+    .ko-card {
+        padding: 0.9rem;
+    }
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Metode Media Query @media print serta Attribute Selector Override [data-bs-theme="light"] untuk palet putih-hijau terang dari materi Praktikum P9 (Print Media Query & Theme Variables) dan Praktikum P10 (Bootstrap 5 Theme Support), berfungsi menyembunyikan elemen non-cetak saat print sekaligus mengganti seluruh permukaan, tombol gradien hijau, alert, dan tabel ke mode terang. */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* ---------- Override Komponen Mode Terang (Putih & Hijau Terang) ---------- */
+[data-bs-theme="light"] body.ko-body {
+    background-color: var(--ko-bg-base);
+    background-image:
+        radial-gradient(circle at 50% -15%, rgba(34, 197, 94, 0.16), transparent 52%),
+        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.09), transparent 42%);
+    color: var(--ko-text-primary);
+}
+
+[data-bs-theme="light"] .ko-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #d1fae5;
+}
+
+[data-bs-theme="light"] .ko-brand {
+    color: #064e3b;
+}
+
+[data-bs-theme="light"] .ko-brand:hover {
+    color: #047857;
+}
+
+[data-bs-theme="light"] .navbar-toggler {
+    border-color: #a7f3d0 !important;
+    background: #ffffff;
+    color: #065f46;
+}
+
+[data-bs-theme="light"] .navbar-toggler-icon {
+    filter: invert(0.85) sepia(0.3) hue-rotate(110deg) saturate(1.8);
+}
+
+[data-bs-theme="light"] .ko-pill-nav {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    box-shadow: none;
+}
+
+[data-bs-theme="light"] .ko-pill-nav .nav-link {
+    color: #334155;
+}
+
+[data-bs-theme="light"] .ko-pill-nav .nav-link:hover {
+    color: #052e16;
+    background: rgba(16, 185, 129, 0.14);
+}
+
+[data-bs-theme="light"] .ko-pill-nav .nav-link.active {
+    background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+    color: #052e16;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(16, 185, 129, 0.28);
+}
+
+[data-bs-theme="light"] .ko-btn-catat {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+[data-bs-theme="light"] .ko-btn-catat:hover {
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #052e16;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+}
+
+[data-bs-theme="light"] .ko-btn-theme {
+    background: #ffffff;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+[data-bs-theme="light"] .ko-btn-theme:hover {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #052e16;
+}
+
+[data-bs-theme="light"] .ko-avatar-pill {
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    border: 1px solid #059669;
+    color: #052e16;
+}
+
+[data-bs-theme="light"] .ko-btn-guest-login,
+[data-bs-theme="light"] .ko-btn-signin,
+[data-bs-theme="light"] .btn-light {
+    background: linear-gradient(180deg, #22c55e 0%, #10b981 100%);
+    color: #052e16 !important;
+    border: 1px solid #16a34a;
+}
+
+[data-bs-theme="light"] .ko-btn-guest-login:hover,
+[data-bs-theme="light"] .ko-btn-signin:hover,
+[data-bs-theme="light"] .btn-light:hover {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+    color: #052e16 !important;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+}
+
+[data-bs-theme="light"] .btn-info {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+    border-color: #059669;
+    color: #052e16 !important;
+}
+
+[data-bs-theme="light"] .btn-info:hover {
+    background: linear-gradient(180deg, #6ee7b7 0%, #22c55e 100%);
+    border-color: #047857;
+    color: #052e16 !important;
+}
+
+[data-bs-theme="light"] .btn-outline-info {
+    color: #047857;
+    border-color: #10b981;
+    background: #ffffff;
+}
+
+[data-bs-theme="light"] .btn-outline-info:hover {
+    background: #ecfdf5;
+    color: #052e16;
+    border-color: #059669;
+}
+
+[data-bs-theme="light"] .btn-outline-light {
+    color: #0f172a;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+[data-bs-theme="light"] .btn-outline-light:hover {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #052e16;
+}
+
+[data-bs-theme="light"] .btn-outline-secondary {
+    color: #334155;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+[data-bs-theme="light"] .btn-outline-secondary:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .ko-card {
+    background: #ffffff;
+    border: 1px solid #d1e7dd;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+[data-bs-theme="light"] .ko-card-glow-silver {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+[data-bs-theme="light"] .ko-card-glow-cyan {
+    border-color: #6ee7b7;
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.12);
+}
+
+[data-bs-theme="light"] .ko-card-glow-coral {
+    border-color: #fda4af;
+    box-shadow: 0 10px 26px rgba(225, 29, 72, 0.08);
+}
+
+[data-bs-theme="light"] .ko-card-glow-amber {
+    border-color: #fcd34d;
+    box-shadow: 0 10px 26px rgba(217, 119, 6, 0.08);
+}
+
+[data-bs-theme="light"] .ko-hero-ledger {
+    background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%);
+    border: 1px solid #6ee7b7;
+    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.12);
+}
+
+[data-bs-theme="light"] .ko-hero-balance,
+[data-bs-theme="light"] .ko-kpi-value {
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .ko-icon-chip {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+[data-bs-theme="light"] .ko-queue-row {
+    background: #f8fcfa;
+    border: 1px solid #d1fae5;
+    color: #334155;
+}
+
+[data-bs-theme="light"] .ko-queue-row:hover {
+    border-color: #6ee7b7;
+}
+
+[data-bs-theme="light"] .ko-surface-box {
+    background: #f4fbf7;
+    border: 1px solid #d1fae5;
+}
+
+[data-bs-theme="light"] .ko-chip-neutral {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+[data-bs-theme="light"] .ko-progress-track,
+[data-bs-theme="light"] .ko-stat-split-bar {
+    background: #e2e8f0;
+}
+
+[data-bs-theme="light"] .ko-subtab-group {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+[data-bs-theme="light"] .ko-subtab-btn {
+    color: #475569;
+}
+
+[data-bs-theme="light"] .ko-subtab-btn.active {
+    background: #10b981;
+    color: #052e16;
+    font-weight: 700;
+}
+
+[data-bs-theme="light"] .ko-activity-item {
+    border-bottom-color: #e2e8f0;
+}
+
+[data-bs-theme="light"] .ko-control,
+[data-bs-theme="light"] .form-select.ko-control,
+[data-bs-theme="light"] .form-control.ko-control,
+[data-bs-theme="light"] .ko-login-input {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .ko-control:focus,
+[data-bs-theme="light"] .form-select.ko-control:focus,
+[data-bs-theme="light"] .form-control.ko-control:focus,
+[data-bs-theme="light"] .ko-login-input:focus {
+    background-color: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.22);
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .ko-login-card {
+    background: #ffffff;
+    border: 1px solid #d1e7dd;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+}
+
+[data-bs-theme="light"] .ko-login-badge {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+}
+
+[data-bs-theme="light"] .ko-modal-content {
+    background: #ffffff;
+    border: 1px solid #a7f3d0;
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .btn-close-white {
+    filter: none;
+}
+
+[data-bs-theme="light"] .ko-table {
+    --bs-table-color: #0f172a;
+    --bs-table-border-color: #e2e8f0;
+}
+
+[data-bs-theme="light"] .ko-table thead th {
+    color: #475569;
+    background: #f4fbf7;
+    border-bottom-color: #d1fae5;
+}
+
+[data-bs-theme="light"] .ko-table tbody tr:hover {
+    background: #f0fdf4;
+}
+
+[data-bs-theme="light"] .ko-pagination .page-link {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #334155;
+}
+
+[data-bs-theme="light"] .ko-pagination .page-item.active .page-link {
+    background: #10b981;
+    border-color: #059669;
+    color: #052e16;
+}
+
+[data-bs-theme="light"] .ko-badge-delta.up {
+    color: #047857;
+}
+
+[data-bs-theme="light"] .ko-badge-delta.cyan {
+    color: #047857;
+}
+
+[data-bs-theme="light"] .ko-stat-split-bar .ko-fill-cyan {
+    background: linear-gradient(90deg, #059669, #22c55e);
+}
+
+[data-bs-theme="light"] .ko-badge-delta.warn {
+    color: #be123c;
+}
+
+[data-bs-theme="light"] .ko-pill-amber {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+[data-bs-theme="light"] .ko-pill-amber:hover {
+    background: #fde68a;
+    color: #78350f;
+}
+
+[data-bs-theme="light"] .badge-status-cocok {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #6ee7b7;
+}
+
+[data-bs-theme="light"] .badge-status-selisih {
+    background: #ffe4e6;
+    color: #9f1239;
+    border-color: #fda4af;
+}
+
+[data-bs-theme="light"] .badge-status-nota {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+}
+
+[data-bs-theme="light"] .ko-req-tag {
+    color: #be123c;
+}
+
+[data-bs-theme="light"] .dropdown-menu {
+    background: #ffffff;
+    border-color: #d1fae5 !important;
+}
+
+[data-bs-theme="light"] .dropdown-item {
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .dropdown-item:hover,
+[data-bs-theme="light"] .dropdown-item:focus {
+    background: #ecfdf5;
+    color: #052e16;
+}
+
+[data-bs-theme="light"] body.ko-body .text-light {
+    color: #0f172a !important;
+}
+
+[data-bs-theme="light"] body.ko-body .text-secondary {
+    color: #475569 !important;
+}
+
+[data-bs-theme="light"] body.ko-body .text-info {
+    color: #047857 !important;
+}
+
+[data-bs-theme="light"] body.ko-body .text-success {
+    color: #047857 !important;
+}
+
+[data-bs-theme="light"] body.ko-body .text-danger {
+    color: #be123c !important;
+}
+
+[data-bs-theme="light"] body.ko-body .text-warning {
+    color: #b45309 !important;
+}
+
+[data-bs-theme="light"] body.ko-body .border-secondary-subtle {
+    border-color: #d1e7dd !important;
+}
+
+[data-bs-theme="light"] body.ko-body .alert-success {
+    background-color: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+}
+
+[data-bs-theme="light"] body.ko-body .alert-danger {
+    background-color: #fff1f2 !important;
+    border-color: #fda4af !important;
+}
+
+[data-bs-theme="light"] body.ko-body .alert-warning {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+}
