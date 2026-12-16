@@ -1,0 +1,6 @@
+# Metode URL Rewriting Apache (mod_rewrite RewriteRule 302) dari materi Teori P1 (XAMPP Apache) dan P11 (Front Controller Pattern), berfungsi mengarahkan akses root proyek langsung ke public/ agar folder app/ dan .env tidak terekspos ke browser.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Arahkan root folder PROJECT_UAS langsung ke entry point public/ (Front Controller CI4)
+    RewriteRule ^$ public/ [R=302,L]
+</IfModule>
