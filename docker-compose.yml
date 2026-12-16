@@ -36,4 +36,4 @@ networks:
   velkasa_net:
   npm_net:
     external: true
-    name: NAMA_NETWORK_NPM
+    name: proxy-net
